@@ -1,26 +1,91 @@
 <script setup>
 import { ref } from "vue";
 import Dashboard from "../components/Dashboard.vue";
+import TabsBar from "../components/TabsBar.vue";
+import Requests from "../components/Requests.vue";
 
 defineProps({
   name: String,
   number: String,
 });
 
-const chatOpen = ref(true);
+const chatOpen = ref(false);
+const activeTab = ref(0);
+
+const handleTabChange = (index) => {
+  activeTab.value = index;
+};
+
+const toggleChat = () => {
+  chatOpen.value = !chatOpen.value;
+};
+
+const closeChat = () => {
+  chatOpen.value = false;
+};
 </script>
 
 <template>
-  <div id="layout">
-    <div id="headerContainer">
-      <h1>{{ name }}</h1>
-      <h2>{{ number }}</h2>
+  <div class="flex flex-col w-full h-screen bg-gray-50">
+    <!--HEADER-->
+    <div
+      class="w-full bg-white flex justify-start items-start p-4 border-b border-gray-200"
+    >
+      <div class="text-left">
+        <h2 class="text-3xl font-bold">{{ name }}</h2>
+        <h2 class="text-xl text-gray-600">{{ number }}</h2>
+        <TabsBar @tab-change="handleTabChange" />
+      </div>
     </div>
 
-    <div id="dashboardContainer">
-      <Dashboard />
+    <!--MAIN CONTENT AREA-->
+    <div class="flex flex-1 overflow-hidden">
+      <!--ZONE NAVIGATION-->
+      <div
+        :class="[
+          'flex justify-start items-start p-4 overflow-auto transition-all duration-300',
+          chatOpen ? 'w-2/3 bg-white' : 'w-full bg-white',
+        ]"
+      >
+        <Dashboard v-if="activeTab === 0" />
+        <Requests v-else-if="activeTab === 1" />
+      </div>
+
+      <!--CHAT DIALOG-->
+      <div
+        v-if="chatOpen"
+        class="w-1/3 bg-white border-l border-gray-300 overflow-auto flex flex-col h-full shadow-lg"
+      >
+        <div
+          class="flex justify-between items-center p-4 border-b border-gray-200"
+        >
+          <h3 class="text-lg font-bold text-gray-900">Messages</h3>
+          <button
+            @click="closeChat"
+            class="text-gray-500 hover:text-gray-700 text-2xl leading-none"
+          >
+            ×
+          </button>
+        </div>
+        <div class="flex-1 p-4 text-gray-600">Chat content</div>
+        <div class="p-4 border-t border-gray-200">
+          <input
+            type="text"
+            placeholder="Écrivez un message..."
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
     </div>
-    <div id="chatContainer" v-if="chatOpen">Chat</div>
+
+    <!--FLOATING CHAT BUTTON-->
+    <button
+      v-if="!chatOpen"
+      @click="toggleChat"
+      class="fixed bottom-6 right-6 bg-blue-500 hover:bg-blue-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-200 text-xl font-bold z-40"
+    >
+      💬
+    </button>
   </div>
 </template>
 

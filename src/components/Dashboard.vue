@@ -9,10 +9,7 @@ defineProps({});
   <div></div>
   <DashboardSection title="Dernières activités" />
   <DashboardSection title="Informations médicales" />
+  <DashboardSection title="Informations juridiques" />
 </template>
 
-<style scoped>
-.read-the-docs {
-  color: #888;
-}
-</style>
+<style scoped></style>
