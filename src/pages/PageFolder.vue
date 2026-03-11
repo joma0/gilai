@@ -24,36 +24,4 @@ const chatOpen = ref(true);
   </div>
 </template>
 
-<style scoped>
-#layout {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100vh;
-}
-/* HEADER */
-
-#headerContainer {
-  background-color: green;
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-}
-
-/* DASHBOARD */
-
-#dashboardContainer {
-  background-color: grey;
-  width: 100%;
-  flex: 1;
-}
-
-/* CHAT */
-
-#chatContainer {
-  width: 100%;
-  border-top: 1px solid #ccc;
-  background: white;
-  overflow: auto;
-}
-</style>
+<style scoped></style>
