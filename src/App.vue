@@ -3,7 +3,7 @@ import PageRecord from "./pages/PageRecord.vue";
 </script>
 
 <template>
-  <PageRecord name="Martin DUPONT" number="756.xxxx.xxxx.xx" />
+  <router-view />
 </template>
 
 <style scoped></style>

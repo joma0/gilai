@@ -4,6 +4,9 @@ import Searchbar from "./basics/Searchbar.vue";
 import RequestRow from "./RequestRow.vue";
 import Table from "./basics/Table.vue";
 import requestsData from "../data/requests.json";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 defineProps({});
 
@@ -28,6 +31,7 @@ const handleSearch = (query) => {
 
 const handleRowClick = (request) => {
   console.log("Ligne cliquée :", request);
+  router.push(`/request/${request.number}`);
 };
 </script>
 

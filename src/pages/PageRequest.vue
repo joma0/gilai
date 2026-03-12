@@ -1,5 +1,9 @@
 <script setup>
 import { ref } from "vue";
+import TabsBar from "../components/basics/TabsBar.vue";
+import ViewRequests from "../components/ViewRequests.vue";
+import ViewFiles from "../components/ViewFiles.vue";
+import ViewDashboardRequest from "../components/ViewDashboardRequest.vue";
 
 defineProps({
   name: String,
@@ -27,8 +31,8 @@ const closeChat = () => {
     <!--HEADER-->
     <div class="w-full flex justify-start items-start p-4 border-b">
       <div class="text-left">
-        <h2 class="text-3xl font-bold">{{ name }}</h2>
-        <h2 class="text-xl text-gray-600">{{ number }}</h2>
+        <h2 class="text-3xl font-bold">Martin DUPONT</h2>
+        <h2 class="text-xl text-gray-600">756.xxxx.xxxx.xx</h2>
         <TabsBar @tab-change="handleTabChange" />
       </div>
     </div>
@@ -42,7 +46,7 @@ const closeChat = () => {
           chatOpen ? 'w-2/3 bg-white' : 'w-full bg-white',
         ]"
       >
-        <ViewDashboard v-if="activeTab === 0" />
+        <ViewDashboardRequest v-if="activeTab === 0" />
         <ViewRequests v-else-if="activeTab === 1" />
         <ViewFiles v-else-if="activeTab === 8" />
       </div>

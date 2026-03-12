@@ -22,7 +22,7 @@ const handleClick = () => {
     :class="[
       'px-4 py-2 font-medium transition-colors duration-200 border-b-2',
       isActive
-        ? 'border-blue-500 text-blue-600 bg-blue-50'
+        ? 'border-[var(--primary-color)] text-[var(--primary-color)] bg-blue-50'
         : 'border-transparent text-gray-600 bg-white hover:text-gray-900',
     ]"
   >
