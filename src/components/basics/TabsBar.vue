@@ -10,7 +10,17 @@ const handleTabClick = (index) => {
   emit("tab-change", index);
 };
 
-const tabs = ["Vue globale", "Demandes", "Journalisation"];
+const tabs = [
+  "Vue globale",
+  "Demandes",
+  "Journalisations",
+  "Décisions",
+  "Intervenants",
+  "Mandants",
+  "Envois à exécuter",
+  "Factures",
+  "Documents GED",
+];
 </script>
 
 <template>

@@ -1,0 +1,31 @@
+<script setup>
+defineProps({
+  label: {
+    type: String,
+    default: "Bouton",
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+});
+
+const emit = defineEmits(["click"]);
+</script>
+
+<template>
+  <button
+    :disabled="disabled"
+    @click="emit('click')"
+    :class="[
+      'px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-150 text-white cursor-pointer',
+      disabled
+        ? 'bg-gray-400 cursor-not-allowed opacity-60'
+        : '[background-color:var(--primary-color)] hover:brightness-110',
+    ]"
+  >
+    {{ label }}
+  </button>
+</template>
+
+<style scoped></style>

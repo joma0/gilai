@@ -1,8 +1,9 @@
 <script setup>
 import { ref } from "vue";
-import Dashboard from "../components/Dashboard.vue";
-import TabsBar from "../components/TabsBar.vue";
-import Requests from "../components/Requests.vue";
+import ViewDashboard from "../components/ViewDashboard.vue";
+import TabsBar from "../components/basics/TabsBar.vue";
+import ViewRequests from "../components/ViewRequests.vue";
+import ViewFiles from "../components/ViewFiles.vue";
 
 defineProps({
   name: String,
@@ -26,11 +27,9 @@ const closeChat = () => {
 </script>
 
 <template>
-  <div class="flex flex-col w-full h-screen bg-gray-50">
+  <div class="flex flex-col w-full h-screen">
     <!--HEADER-->
-    <div
-      class="w-full bg-white flex justify-start items-start p-4 border-b border-gray-200"
-    >
+    <div class="w-full flex justify-start items-start p-4 border-b">
       <div class="text-left">
         <h2 class="text-3xl font-bold">{{ name }}</h2>
         <h2 class="text-xl text-gray-600">{{ number }}</h2>
@@ -47,8 +46,9 @@ const closeChat = () => {
           chatOpen ? 'w-2/3 bg-white' : 'w-full bg-white',
         ]"
       >
-        <Dashboard v-if="activeTab === 0" />
-        <Requests v-else-if="activeTab === 1" />
+        <ViewDashboard v-if="activeTab === 0" />
+        <ViewRequests v-else-if="activeTab === 1" />
+        <ViewFiles v-else-if="activeTab === 8" />
       </div>
 
       <!--CHAT DIALOG-->
@@ -72,7 +72,7 @@ const closeChat = () => {
           <input
             type="text"
             placeholder="Écrivez un message..."
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
           />
         </div>
       </div>
@@ -82,7 +82,7 @@ const closeChat = () => {
     <button
       v-if="!chatOpen"
       @click="toggleChat"
-      class="fixed bottom-6 right-6 bg-blue-500 hover:bg-blue-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-200 text-xl font-bold z-40"
+      class="fixed bottom-6 right-6 [background-color:var(--primary-color)] hover:brightness-110 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-200 text-xl font-bold z-40"
     >
       💬
     </button>
