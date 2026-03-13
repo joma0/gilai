@@ -123,10 +123,20 @@ defineProps({});
             <ol
               class="text-gray-600 text-base leading-relaxed flex flex-col gap-2"
             >
-              <li>Rapport médical 2025-01-15</li>
-              <li>Facture rééducation physiothérapeutique 2025-01-13</li>
-              <li>Recours refus de prestation complémentaire 2025-01-31</li>
-              <li>Rapport juridique sur suspension de rente 2025-02-02</li>
+              <li>
+                Refus de prestations complémentaires – 31 janvier 2025 : La
+                demande de prestations complémentaires a été rejetée après
+                examen du dossier. L’autorité estime que les critères
+                d’éligibilité ne sont pas remplis au vu des informations
+                financières et administratives disponibles.
+              </li>
+              <li>
+                Suspension provisoire de la rente – 2 février 2025 : Une
+                décision de suspension de la rente a été prononcée dans
+                l’attente d’une réévaluation de la situation médicale et
+                administrative. Cette mesure intervient dans le cadre d’un
+                réexamen du droit aux prestations.
+              </li>
             </ol>
           </div>
 

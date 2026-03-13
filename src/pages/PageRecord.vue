@@ -6,11 +6,6 @@ import ViewRequests from "../components/ViewRequests.vue";
 import ViewFiles from "../components/ViewFiles.vue";
 import Button from "../components/basics/Button.vue";
 
-defineProps({
-  name: String,
-  number: String,
-});
-
 const chatOpen = ref(false);
 const notesOpen = ref(false);
 const activeTab = ref(0);
@@ -77,7 +72,13 @@ const closeNotes = () => {
             ×
           </button>
         </div>
-        <div class="flex-1 p-4 text-gray-600">Chat content</div>
+        <div class="flex-1 p-4">
+          <div
+            class="p-4 w-max text-white bg-[var(--primary-color)] rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-shadow"
+          >
+            Bonjour, comment puis-je vous aider ?
+          </div>
+        </div>
         <div class="p-4 border-t border-gray-200">
           <input
             type="text"

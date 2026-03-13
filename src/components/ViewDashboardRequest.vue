@@ -1,27 +1,103 @@
 <script setup>
 import { ref } from "vue";
 import DashboardSection from "./DashboardSection.vue";
+import Button from "./basics/Button.vue";
 
 defineProps({});
 </script>
 
 <template>
-  <div class="w-full grid grid-cols-4 gap-4">
-    <div class="col-span-4">
-      <DashboardSection title="Résumé de la demande" />
+  <!--Layout-->
+  <div class="flex flex-col gap-y-8">
+    <!--Affichage par défaut-->
+    <div class="w-full grid grid-cols-12 gap-4">
+      <!--Colonne gauche-->
+      <div class="col-span-5 grid grid-cols-2 gap-4">
+        <!--Dossier en bref-->
+        <div
+          class="w-full bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow col-span-2"
+        >
+          <h2 class="text-xl font-bold text-gray-900 mb-4">
+            Statu actuel de la demande
+          </h2>
+          <div class="flex flex-col gap-4">
+            <div class="w-full">
+              <h3 class="text-l font-bold text-gray-900 mb-4">Historique</h3>
+              <p class="text-gray-600 text-base leading-relaxed">
+                Martin Dupont est un assuré présentant une incapacité partielle
+                suite à un accident récent. Son dossier indique que la rente
+                partielle a été accordée et que plusieurs demandes de
+                réadaptation sont en cours d'examen. Les différents documents
+                suggèrent qu'une réinsertion progressive, avec adaptation du
+                poste et formation courte, serait adaptée à sa situation.
+              </p>
+            </div>
+            <div class="w-full">
+              <h3 class="text-l font-bold text-gray-900 mb-4">⚠️ Important</h3>
+              <ol class="text-gray-600 text-base leading-relaxed">
+                <li>
+                  Toujours mettre son assistant social en copie lors de tout
+                  email concernant le dossier.
+                </li>
+                <li>
+                  Tout déplacement doit être validé au préalable par le médecin
+                  de réadaptation.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--Colonne droite-->
+      <div class="col-span-7">
+        <!--Spécifique au collaborateur-->
+        <div class="bg-white py-4 px-2 grid grid-cols-2 gap-y-12 gap-x-8">
+          <!--Urgences-->
+          <div class="w-full">
+            <h3
+              class="w-max text-l font-bold text-gray-900 mb-4 border-b-4 border-[var(--primary-color)] pb-1"
+            >
+              Urgences
+            </h3>
+            <ol
+              class="text-gray-600 text-base leading-relaxed flex flex-col gap-2"
+            >
+              <li>
+                Document justificatif manquant pour la demande de réadaptation
+              </li>
+            </ol>
+          </div>
+
+          <!--Dernières décisions-->
+          <div class="w-full">
+            <h3
+              class="w-max text-l font-bold text-gray-900 mb-4 border-b-4 border-[var(--primary-color)] pb-1"
+            >
+              Derniers documents liés
+            </h3>
+            <ol
+              class="text-gray-600 text-base leading-relaxed flex flex-col gap-2"
+            >
+              <li>Rapport médical 2025-01-15</li>
+              <li>Facture rééducation physiothérapeutique 2025-01-13</li>
+            </ol>
+          </div>
+
+          <!--Prochains rendez-vous-->
+          <div class="w-full">
+            <h3
+              class="w-max text-l font-bold text-gray-900 mb-4 border-b-4 border-[var(--primary-color)] pb-1"
+            >
+              Prochains rendez-vous
+            </h3>
+            <p>Aucun rendez-vous prévu</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="col-span-4">
-      <DashboardSection title="Points d'attention particuliers" />
-    </div>
-    <div class="col-span-2">
-      <DashboardSection title="Dernières activités" />
-    </div>
-    <div class="col-span-2">
-      <DashboardSection title="Informations médicales" />
-    </div>
-    <div class="col-span-4">
-      <DashboardSection title="Informations juridiques" />
-    </div>
+
+    <!--Affichage complet-->
   </div>
 </template>
 

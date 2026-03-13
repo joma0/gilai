@@ -1,14 +1,9 @@
 <script setup>
 import { ref } from "vue";
-import TabsBar from "../components/basics/TabsBar.vue";
 import ViewRequests from "../components/ViewRequests.vue";
 import ViewFiles from "../components/ViewFiles.vue";
 import ViewDashboardRequest from "../components/ViewDashboardRequest.vue";
-
-defineProps({
-  name: String,
-  number: String,
-});
+import TabsBarRequest from "../components/basics/TabsBarRequest.vue";
 
 const chatOpen = ref(false);
 const activeTab = ref(0);
@@ -31,9 +26,9 @@ const closeChat = () => {
     <!--HEADER-->
     <div class="w-full flex justify-start items-start p-4 border-b">
       <div class="text-left">
-        <h2 class="text-3xl font-bold">Martin DUPONT</h2>
+        <h2 class="text-3xl font-bold">Martin DUPONT - Demande #12</h2>
         <h2 class="text-xl text-gray-600">756.xxxx.xxxx.xx</h2>
-        <TabsBar @tab-change="handleTabChange" />
+        <TabsBarRequest @tab-change="handleTabChange" />
       </div>
     </div>
 
